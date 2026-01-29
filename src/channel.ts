@@ -56,9 +56,9 @@ export const feishuPlugin: ChannelPlugin<ResolvedFeishuAccount> = {
     listAccountIds: (cfg) => listFeishuAccountIds(cfg),
     resolveAccount: (cfg, accountId) => resolveFeishuAccount(cfg, accountId),
     isConfigured: (account) => Boolean(account.appId && account.appSecret),
-    describeAccount: (account) => ({
+    describeAccount: (account: ResolvedFeishuAccount) => ({
       accountId: account.accountId,
-      name: account.name,
+      name: account.name || account.accountId,
       enabled: account.enabled,
       configured: Boolean(account.appId && account.appSecret),
     }),
@@ -119,7 +119,7 @@ export const feishuPlugin: ChannelPlugin<ResolvedFeishuAccount> = {
     },
   },
   status: {
-    check: async ({ account }) => {
+    check: async ({ account }: { account: ResolvedFeishuAccount }) => {
       try {
         // Check credentials by fetching bot info
         const botInfo = await getFeishuBotInfo(account);

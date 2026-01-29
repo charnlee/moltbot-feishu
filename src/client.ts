@@ -58,8 +58,9 @@ async function fetchFeishuApi<T>(
 
   // Check Feishu's response code
   if (typeof data === "object" && data !== null && "code" in data) {
-    if (data.code !== 0) {
-      throw new FeishuApiError(data.code, data.msg || "Unknown error");
+    const feishuResponse = data as { code: number; msg?: string };
+    if (feishuResponse.code !== 0) {
+      throw new FeishuApiError(feishuResponse.code, feishuResponse.msg || "Unknown error");
     }
   }
 
@@ -255,7 +256,11 @@ export async function uploadFeishuImage(params: {
     throw new Error(`Feishu upload image ${response.status}: ${text || response.statusText}`);
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as {
+    code: number;
+    msg?: string;
+    data?: { image_key?: string };
+  };
 
   if (data.code !== 0) {
     throw new FeishuApiError(data.code, data.msg || "Upload image failed");
@@ -300,7 +305,11 @@ export async function uploadFeishuFile(params: {
     throw new Error(`Feishu upload file ${response.status}: ${text || response.statusText}`);
   }
 
-  const data = await response.json();
+  const data = (await response.json()) as {
+    code: number;
+    msg?: string;
+    data?: { file_key?: string };
+  };
 
   if (data.code !== 0) {
     throw new FeishuApiError(data.code, data.msg || "Upload file failed");
