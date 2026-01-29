@@ -1,0 +1,23 @@
+{
+  "id": "feishu",
+  "channels": [
+    "feishu"
+  ],
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "webhookPath": {
+        "type": "string",
+        "description": "Webhook 路径前缀"
+      }
+    }
+  },
+  "uiHints": {
+    "webhookPath": {
+      "label": "Webhook 路径",
+      "placeholder": "/webhook/feishu",
+      "description": "飞书事件回调的 URL 路径"
+    }
+  }
+}
